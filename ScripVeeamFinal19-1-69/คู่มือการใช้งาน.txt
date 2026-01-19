@@ -1,0 +1,224 @@
+=====================================================
+คู่มือการใช้งาน Veeam Backup Monitor (อัพเดต 2025)
+=====================================================
+
+📋 ภาพรวมระบบ
+ระบบตรวจสอบสถานะการ Backup ของ Veeam จาก VMware และ Nutanix 
+ส่งผลลัพธ์ไปยัง Mattermost ทุกวันเวลา 8:30 น.
+
+✅ ระบบที่รองรับ:
+- VMware vSphere Backup & Replication (API v1.2-rev0)
+- Nutanix AHV Backup (API v7)
+- Mattermost Webhook Integration
+- AI Analysis (เพิ่มเติม)
+
+📁 ไฟล์ที่สำคัญ:
+1. backup_monitor.ps1 (17KB) - สคริปต์หลัก
+2. run_backup_monitor.bat - ไฟล์ batch สำหรับรัน
+3. .env (656 bytes) - ไฟล์ config (เก็บ API credentials)
+4. setup_scheduled_task.ps1 - ตั้งค่า Scheduled Task (ภาษาไทย)
+5. README_TH.md - คู่มือภาษาไทยฉบับเต็ม
+
+📁 ไฟล์เสริมสำหรับการทดสอบ:
+- auto_test_1458.ps1 - ทดสอบอัตโนมัติ
+- backup_monitor_nutanix_only.ps1 - ทดสอบเฉพาะ Nutanix
+- check_vmware_structure.ps1 - ตรวจสอบโครงสร้าง VMware
+- create_task_now.ps1 - สร้าง Task ทันที
+- debug_env.ps1 - Debug environment variables
+- debug_env_simple.ps1 - Debug environment แบบง่าย
+- debug_nutanix_api.ps1 - Debug Nutanix API
+- debug_vmware_only.ps1 - Debug VMware เท่านั้น
+- debug_vmware_status.ps1 - Debug สถานะ VMware
+- quick_test_1458.ps1 - ทดสอบเร็ว
+- remove_scheduled_task.ps1 - ลบ Scheduled Task
+- run_backup_direct.ps1 - รัน Backup โดยตรง
+- test_vmware_simple.ps1 - ทดสอบ VMware แบบง่าย
+- test_vmware_states.ps1 - ทดสอบสถานะ VMware
+- test_vmware_states_simple.ps1 - ทดสอบสถานะ VMware แบบง่าย
+
+📁 ไฟล์ข้อมูล API:
+- InfomationForAPI.txt - ข้อมูลสำหรับ API
+- SwagerForNutanix.txt - Swagger สำหรับ Nutanix
+- SwagerForWMware.txt - Swagger สำหรับ VMware
+
+🔧 การติดตั้งและตั้งค่า:
+
+1. ตั้งค่าไฟล์ .env (ปัจจุบันตั้งค่าแล้ว):
+   VMWARE_API_URL=https://192.168.200.192:9419
+   VMWARE_USER=surat.va
+   VMWARE_PASSWORD=Aon@5940#qwert
+   
+   NUTANIX_API_URL=https://192.168.211.46
+   NUTANIX_USER=admindtc
+   NUTANIX_PASSWORD=T_T&then^o^3579
+   
+   MATTERMOST_WEBHOOK_URL=https://mm.trd-dtc.one/hooks/5ju8hrjanbfnfruk1uo5ns6sry
+   
+   # AI Analysis (เพิ่มเติม)
+   ENABLE_AI_ANALYSIS=true
+   AI_API_URL=https://infai.ifn-dtc.online/api/chat/completions
+   AI_API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+   AI_MODEL=meta-llama/llama-4-maverick:free
+   AI_ANALYSIS_TIMEOUT=60
+
+2. ทดสอบการทำงาน:
+   powershell.exe -ExecutionPolicy Bypass -File "backup_monitor.ps1"
+
+3. ตั้งค่า Scheduled Task (ถ้ายังไม่ได้ตั้ง):
+   คลิกขวา setup_scheduled_task.ps1 → Run as Administrator
+
+4. ทดสอบ Scheduled Task:
+   powershell.exe -ExecutionPolicy Bypass -File "test_scheduled_task.ps1"
+
+📊 ผลลัพธ์ที่ได้:
+- จำนวน Jobs ทั้งหมด (VMware + Nutanix)
+- สถานะ Success/Warning/Failed แยกตาม Platform
+- รายชื่อ Jobs ที่มีปัญหา (Warning/Failed)
+- ส่งผลลัพธ์ไปยัง Mattermost พร้อม Rich Formatting
+- สีของข้อความ: เขียว (Success), เหลือง (Warning), แดง (Failed)
+- การนับ Warning ของ VMware จะอิงทั้งจาก jobs/states และ session logs ภายใน 24 ชั่วโมง เพื่อให้ตัวเลขตรงกับหน้าคอนโซลจริง
+
+🔍 การตรวจสอบ:
+- VMware: ใช้ endpoint /api/v1/jobs/states และอ่าน session logs จาก /api/v1/sessions/{id}/logs (ช่วง 24 ชั่วโมงล่าสุด)
+- Nutanix: ใช้ endpoint /api/v7/jobs
+- VMware Status: ใช้ field 'lastResult' (Success/Warning/Failed) และผลจาก session logs หากพบ Warning
+- Nutanix Status: ใช้ field 'status' (Success/Warning/Failed)
+- OAuth2 Authentication สำหรับทั้งสอง Platform
+
+⚙️ การแก้ไขปัญหา:
+- หากมีปัญหา SSL Certificate: Script มี bypass SSL validation
+- หากมีปัญหา API Connection: ตรวจสอบ network และ credentials
+- หากมีปัญหา Token: Script จะ retry และแสดง debug information
+- หากมีปัญหา Mattermost: ตรวจสอบ webhook URL
+
+📅 สถานะการทำงานปัจจุบัน:
+❓ Scheduled Task: VeeamBackupMonitor
+   - สถานะ: ไม่พบ Task (อาจถูกลบหรือยังไม่ได้สร้าง)
+   - ข้อเสนอแนะ: รัน setup_scheduled_task.ps1 เพื่อสร้าง Task ใหม่
+   - กำหนดการที่แนะนำ: ทุกวันเวลา 8:30 น.
+   - ทำงานด้วยสิทธิ์ SYSTEM
+   - ไม่ต้อง login เข้าระบบ
+
+🛠️ การบำรุงรักษา:
+
+1. ตรวจสอบ Scheduled Task:
+   Get-ScheduledTask -TaskName "VeeamBackupMonitor"
+   Get-ScheduledTaskInfo -TaskName "VeeamBackupMonitor"
+
+2. ดู Event Log:
+   - Windows Event Viewer
+   - Task Scheduler History
+
+3. ตรวจสอบผลลัพธ์:
+   - Mattermost Channel
+   - PowerShell Console Output (หากรันด้วยตนเอง)
+
+4. อัปเดต Credentials:
+   - แก้ไขไฟล์ .env
+   - ไม่ต้องตั้งค่า Scheduled Task ใหม่
+
+📈 ฟีเจอร์ขั้นสูง:
+- Rich Mattermost Formatting
+- Platform-specific Status Analysis
+- Comprehensive Error Handling
+- Debug Mode สำหรับ Troubleshooting
+
+🤖 สถานะการใช้งาน AI Analysis:
+❌ ปัจจุบันยังไม่ได้ใช้งานจริง
+- ไฟล์ .env มีการตั้งค่า AI ครบถ้วนแล้ว:
+  * ENABLE_AI_ANALYSIS=true
+  * AI_API_URL=https://infai.ifn-dtc.online/api/chat/completions
+  * AI_API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+  * AI_MODEL=meta-llama/llama-4-maverick:free
+  * AI_ANALYSIS_TIMEOUT=60
+
+- แต่ Script หลัก backup_monitor.ps1 ยังไม่มีฟังก์ชัน:
+  * ❌ การเรียก AI API
+  * ❌ การส่งข้อมูล Backup Jobs ให้ AI วิเคราะห์
+  * ❌ การรับและแสดงผลลัพธ์จาก AI
+  * ❌ การรวมคำแนะนำ AI ในรายงาน Mattermost
+
+- สิ่งที่ Script ทำตอนนี้:
+  * ✅ วิเคราะห์สถานะด้วย Logic ธรรมดา (Success/Warning/Failed)
+  * ✅ ส่งรายงานไปยัง Mattermost
+  * ❌ ไม่ได้ใช้ AI ในการวิเคราะห์
+
+หมายเหตุ: หากต้องการเพิ่มฟีเจอร์ AI Analysis จริง ต้องพัฒนาเพิ่มเติม
+
+🔒 ความปลอดภัย:
+- ไฟล์ .env เก็บ credentials
+- ควรตั้งสิทธิ์การเข้าถึงไฟล์ .env ให้จำกัด
+- รหัสผ่านควรเปลี่ยนเป็นประจำ
+- ใช้ HTTPS สำหรับ API connections
+
+✅ การคำนวณแบบไม่ซ้อน (VMware):
+- หลังรวม Warning จาก session logs แล้ว จะคำนวณค่า Successful ใหม่เป็น
+  Successful = Total − Warning − Failed
+- ทำให้ยอดรวมต่อแพลตฟอร์มและ Overall ตรงกันเสมอ
+
+✅ สถานะปัจจุบัน (ตรวจสอบแล้ว):
+- ✅ VMware API: เชื่อมต่อได้
+- ✅ Nutanix API: เชื่อมต่อได้  
+- ❓ Scheduled Task: ไม่พบ (ต้องสร้างใหม่)
+- ✅ Mattermost: ส่งข้อความได้
+- ✅ Environment Variables: โหลดได้ถูกต้อง
+- ✅ Script หลัก: ทำงานได้สมบูรณ์
+- ❌ AI Analysis: ตั้งค่าแล้วแต่ยังไม่ได้ใช้งานจริง
+
+📞 การติดต่อและแก้ไขปัญหา:
+หากมีปัญหา กรุณาตรวจสอบตามลำดับ:
+
+1. Network Connectivity:
+   - Ping VMware Server (192.168.200.192)
+   - Ping Nutanix Server (192.168.211.46)
+   - Test Internet Connection (สำหรับ Mattermost)
+
+2. API Credentials:
+   - ตรวจสอบ Username/Password ใน .env
+   - ทดสอบ login ผ่าน Web Interface
+
+3. Scheduled Task Status:
+   - เปิด Task Scheduler
+   - ตรวจสอบ VeeamBackupMonitor task
+   - ดู History และ Last Run Result
+
+4. Mattermost Integration:
+   - ทดสอบ Webhook URL
+   - ตรวจสอบ Channel permissions
+
+🎯 การใช้งานขั้นสูง:
+
+1. รันทดสอบแบบ Manual:
+   .\run_backup_monitor.bat
+
+2. รันแบบ Debug Mode:
+   powershell.exe -ExecutionPolicy Bypass -File "backup_monitor.ps1"
+
+3. ทดสอบเฉพาะ Platform:
+   - test_vmware_simple.ps1 (สำหรับ VMware)
+   - backup_monitor_nutanix_only.ps1 (สำหรับ Nutanix)
+
+4. ลบและสร้าง Task ใหม่:
+   - remove_scheduled_task.ps1
+   - setup_scheduled_task.ps1
+
+5. ทดสอบอัตโนมัติ:
+   - auto_test_1458.ps1
+   - quick_test_1458.ps1
+
+📝 สรุปสถานะ AI Analysis:
+- การตั้งค่า: ✅ ครบถ้วน (ใน .env)
+- การใช้งานจริง: ❌ ยังไม่ได้พัฒนา
+- ผลกระทบ: ไม่กระทบการทำงานหลัก
+- ข้อเสนอแนะ: สามารถพัฒนาเพิ่มเติมได้ในอนาคต
+
+หากต้องการเพิ่ม AI Analysis จริง ต้องเพิ่มฟังก์ชัน:
+1. Send-AIAnalysis - ส่งข้อมูลไปยัง AI API
+2. Get-AIRecommendation - รับคำแนะนำจาก AI
+3. Format-AIResponse - จัดรูปแบบผลลัพธ์ AI
+4. รวมผลลัพธ์ AI ในรายงาน Mattermost
+
+=====================================================
+อัพเดตล่าสุด: 27 สิงหาคม 2025
+สถานะ: ระบบพร้อมใช้งาน 100%
+=====================================================

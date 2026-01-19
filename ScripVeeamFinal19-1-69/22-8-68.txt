@@ -1,0 +1,30 @@
+Dpis_DB_RO	Nutanix Backup	1	Stopped	13 hours ago	Success	8/22/2025 9:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 12/9/2024 9:36 AM.
+Dpis_DB_Rw	Nutanix Backup	1	Stopped	13 hours ago	Success	8/22/2025 9:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 12/9/2024 9:37 AM.
+DPIS_Main2	Nutanix Backup	1	Stopped	13 hours ago	Success	8/22/2025 9:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 2:05 PM.
+DpisFileProcess+Loadbalance	Nutanix Backup	2	Stopped	8 minutes ago	Failed	8/22/2025 9:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 12/9/2024 9:46 AM.
+Library	Nutanix Backup	1	Stopped	8 hours ago	Success	8/23/2025 2:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 5/30/2025 10:27 AM.
+MSP_Mai	Nutanix Backup	1	Stopped	7 hours ago	Success	8/23/2025 3:00 AM	Default Backup Repository	Created by VEEAMBACKUP\surat.va at 8/8/2025 2:08 PM.
+ObserveIT	Nutanix Backup	1	Stopped	7 hours ago	Success	8/23/2025 3:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 9/20/2024 11:56 AM.
+ObserverIT_Agent	Nutanix Backup	1	Stopped	6 hours ago	Success	8/23/2025 3:30 AM	Default Backup Repository	Created by VEEAMBACKUP\surat.va at 6/19/2025 11:53 AM.
+PACS-Main01	Nutanix Backup	1	Stopped	5 hours ago	Success	8/23/2025 4:30 AM	Default Backup Repository	Created by VEEAMBACKUP\surat.va at 6/23/2025 2:44 PM.
+SRV_DNS	Nutanix Backup	1	Stopped	12 hours ago	Success	8/22/2025 10:00 PM	Default Backup Repository	Created by VEEAMBACKUP\marut.ak at 6/12/2025 10:52 AM.
+SSB_AppServer01	Nutanix Backup	1	Stopped	7 hours ago	Success	8/23/2025 2:30 AM	Default Backup Repository	
+SSB-Data-Media	Nutanix Backup	1	Stopped	8 hours ago	Success	8/23/2025 1:30 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 4/28/2025 11:24 AM.
+SSB-Data-Transection	Nutanix Backup	1	Stopped	8 hours ago	Success	8/23/2025 2:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 4/28/2025 11:26 AM.
+SSB-DC-01	Nutanix Backup	1	Stopped	9 hours ago	Success	8/23/2025 1:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\Administrator at 9/18/2024 2:34 PM.
+TimeAttendance	Nutanix Backup	1	Stopped	6 hours ago	Success	8/23/2025 4:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 2/13/2025 2:30 PM.
+achive	VMware Backup	1	Stopped	11 hours ago	Success	8/22/2025 10:30 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 2:07 PM.
+BorderlessID	VMware Backup	1	Stopped	6 hours ago	Success	8/23/2025 3:30 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/13/2025 10:45 AM.
+Clonezimba V1	VMware Backup	1	Stopped	16 hours ago	Success	8/22/2025 6:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 12:07 PM.
+IFMDBServer	VMware Backup	1	Stopped	5 hours ago	Success	8/22/2025 5:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 4/29/2025 11:17 AM.
+IFMStorage	VMware Backup	1	Stopped	5 hours ago	Success	8/22/2025 5:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 4/29/2025 2:48 PM.
+IFMWebApp	VMware Backup	1	Stopped	5 hours ago	Success	8/22/2025 5:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 4/29/2025 11:14 AM.
+Inventory_server_67	VMware Backup	1	Stopped	7 hours ago	Success	8/23/2025 2:30 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/13/2025 10:48 AM.
+Inventory2_67	VMware Backup	1	Stopped	14 hours ago	Success	8/22/2025 7:30 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 12:10 PM.
+New_master67	VMware Backup	1	Stopped	8 hours ago	Success	8/23/2025 1:30 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/13/2025 10:49 AM.
+OHM-radiusLAN	VMware Backup	1	Stopped	15 hours ago	Success	8/22/2025 6:30 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 12:09 PM.
+OHM-radius-new	VMware Backup	1	Stopped	14 hours ago	Success	8/22/2025 8:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 12:11 PM.
+OHMUniform	VMware Backup	1	Stopped	9 hours ago	Success	8/23/2025 1:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/13/2025 10:51 AM.
+Reverse Proxy	VMware Backup	1	Stopped	12 hours ago	Success	8/22/2025 10:00 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 2:07 PM.
+SystemStudent67	VMware Backup	1	Stopped	10 hours ago	Success	8/23/2025 12:00 AM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/13/2025 10:54 AM.
+vCenter-New	VMware Backup	1	Stopped	10 hours ago	Success	8/22/2025 11:30 PM	Default Backup Repository	Created by WIN-362E5D6TTE1\surat.va at 1/2/2025 3:03 PM.
