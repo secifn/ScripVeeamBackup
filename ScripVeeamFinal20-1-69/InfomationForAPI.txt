@@ -1,0 +1,25 @@
+ช่วยสร้าง bat file ที่ run ด้วยสิทธิ admin ให้ไปเรียก scrip .ps1 เพื่อให้ไปดึงค่า api ดังนี้
+ ให้ไปดึง token มาก่อน โดยค่าต่าง ๆ ให้ไปดึงที่.env
+ แล้วให้แสดงผลการ backup ของทั้งสอง platform last 24 ชั่วโมงว่ามีค่าเป็นอย่างไรบ้าง เช่น
+ มีจำนวน job ที่ backup ทั้งหมดเท่าไร
+ มี susessfull จำนวนเท่าไร
+ มี warning จำนวนเท่าไร ถ้ามี warning ให้แสดงรายชื่อ job นั้น ๆ ด้วยสิทธิ
+ มี failed จำนวนเท่าไร ถ้ามี failed ก็ให้แสดงรายชื่อ job นั้น ๆ ด้วยสิทธิ
+ 
+ โดยให้ส่งผลการ backup ไปทันทีเมื่อ backup เสร็จ และให้สรุปผลการ backup ทั้งหมด ในตอน 8.30 ของทุก ๆ วัน
+ 
+ 
+ 
+.env จะประกอบไปด้วยง
+- url api ของ vmware=https://192.168.200.192:9419
+  user:surat.va
+  password:Aon@5940#qwert
+- url api ของ nutanix:https://192.168.211.46
+  user:admindtc
+  password:T_T&then^o^3579
+- MATTERMOST_WEBHOOK_URL=https://mm.trd-dtc.one/hooks/5ju8hrjanbfnfruk1uo5ns6sry
+- ENABLE_AI_ANALYSIS=true
+AI_API_URL=https://infai.ifn-dtc.online/api/chat/completions
+AI_API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImY0ZjU2N2RmLWZlOTktNGFmMy1hMzUyLTZmMjdkYjNkNjM0NSJ9.PJ490Ht4UcB-c9anVWSeeEM5-pfCW-t5Zs2WQQySo6g
+AI_MODEL=meta-llama/llama-4-maverick:free
+AI_ANALYSIS_TIMEOUT=60
